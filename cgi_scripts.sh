@@ -12,10 +12,22 @@ fi
 if [ $hpc_cluster == "uppmax" ]
 then
   jobtype="core"
+  blast_module="module load bioinfo-tools blast"
+  r_module="module load bioinfo-tools R"
+  aws_module="module load bioinfo-tools awscli"
 elif [ $hpc_cluster == "dardel" ]
 then
   jobtype="main"
+  blast_module="module load bioinfo-tools blast"
+  r_module="module load bioinfo-tools R"
+  aws_module="module load bioinfo-tools awscli"
   alias vim="vim-nox11" # stops .vimrc bug
+elif [ $hpc_cluster == "arrhenius" ]
+then
+  jobtype="cpu"
+  blast_module="module load hpc ; hpc_eessi_mode 2025.06 ; module load BLAST+"
+  r_module="module load hpc ; hpc_eessi_mode 2025.06 ; module load R-bundle-Bioconductor"
+  aws_module="module load buildtool-easybuild GCCcore awscli"
 fi
 
 # Aliases:
@@ -166,6 +178,9 @@ rjb () # print information about pending and running jobs
   elif [ $hpc_cluster == "dardel" ]
   then
     dardel_rjb
+  elif [ $hpc_cluster == "arrhenius" ]
+  then
+    dardel_rjb
   fi
 }
 
@@ -202,7 +217,7 @@ mkblast () # create a job script for blastng a fasta file
     echo "cd $cur_dir" >> $slurm_script
     echo "" >> $slurm_script
     echo "# load software modules:" >> $slurm_script
-    echo "module load bioinfo-tools blast" >> $slurm_script
+    echo "$blast_module" >> $slurm_script
     echo "" >> $slurm_script
     echo "# blast sequences:" >> $slurm_script
     echo "blastn -query ./$fasta_file -db nt -out ./$out_file -outfmt \"6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore staxids sscinames scomnames qcovs\" -max_target_seqs 5 -num_threads 20" >> $slurm_script
@@ -229,8 +244,7 @@ mkdownload () # create a job script for running dada2
   echo "cd $cur_dir" >> $slurm_script
   echo "" >> $slurm_script
   echo "# load software modules:" >> $slurm_script
-  echo "module load bioinfo-tools" >> $slurm_script
-  echo "module load awscli" >> $slurm_script
+  echo "$aws_module" >> $slurm_script
   echo "" >> $slurm_script
   echo "# start aws download (make sure to edit input.txt first):" >> $slurm_script
   echo "bash ./awsdownload_script.sh" >> $slurm_script
@@ -286,8 +300,7 @@ mkdada2 () # create a job script for running dada2
   echo "cd $cur_dir" >> $slurm_script
   echo "" >> $slurm_script
   echo "# load software modules:" >> $slurm_script
-  echo "module load PDC" >> $slurm_script
-  echo "module load R" >> $slurm_script
+  echo "$r_module" >> $slurm_script
   echo "" >> $slurm_script
   echo "# run dada2 script:" >> $slurm_script
   echo "Rscript ./dada2_script.r" >> $slurm_script
