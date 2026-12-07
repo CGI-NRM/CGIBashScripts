@@ -44,9 +44,9 @@ CollectData <- function(directory = "../Filtered_data", prefix = "") {
 
 FiltTrimWrap <- function(primerData) {
   if (length(primerData$Reverse) > 0) { # if paired-ended
-    out <- dada2::filterAndTrim(primerData$Forward, primerData$FiltFs, primerData$Reverse, primerData$FiltRs, maxN=0, truncQ=2, rm.phix=TRUE, compress=TRUE, multithread=TRUE)
+    out <- dada2::filterAndTrim(primerData$Forward, primerData$FiltFs, primerData$Reverse, primerData$FiltRs, maxN=0, truncQ=2, rm.phix=TRUE, compress=TRUE, multithread=as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", unset = 1)))
   } else {
-    out <- dada2::filterAndTrim(primerData$Forward, primerData$FiltFs, maxN=0, truncQ=2, rm.phix=TRUE, compress=TRUE, multithread=TRUE)
+    out <- dada2::filterAndTrim(primerData$Forward, primerData$FiltFs, maxN=0, truncQ=2, rm.phix=TRUE, compress=TRUE, multithread=as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", unset = 1)))
   }
   return(out)
 }
@@ -126,9 +126,9 @@ saveRDS(out, file = "out.rds")
 #saveRDS(out2, file = "out2.rds")
 
 # Dereplicate and merge pairs with dada2:
-dada2Counts <- DadaAnalysis(primer1, justConcatenate = FALSE, minOverlap = 5)
+dada2Counts <- DadaAnalysis(primer1, justConcatenate = FALSE, minOverlap = 5, muThread = as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", unset = 1)))
 saveRDS(dada2Counts, file = "dada2Counts.rds")
-#dada2Counts2 <- DadaAnalysis(primer2, justConcatenate = FALSE, minOverlap = 5)
+#dada2Counts2 <- DadaAnalysis(primer2, justConcatenate = FALSE, minOverlap = 5, muThread = as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", unset = 1)))
 #saveRDS(dada2Counts2, file = "dada2Counts2.rds")
 
 # Convert and modify matrix "dada2Counts" to DGEList "yAll":

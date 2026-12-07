@@ -291,9 +291,9 @@ mkdada2 () # create a job script for running dada2
   echo "#! /bin/bash -l" > $slurm_script
   echo "#SBATCH -A $hpc_project" >> $slurm_script
   echo "#SBATCH -p $jobtype" >> $slurm_script
-  echo "#SBATCH -n 1" >> $slurm_script
+  echo "#SBATCH -n 16" >> $slurm_script
 #  echo "#SBATCH -C mem256GB " >> $slurm_script # this makes it a fat node, does not work on dardel - fix?
-  echo "#SBATCH -t 1-00:00:00" >> $slurm_script
+  echo "#SBATCH -t 1-10:00:00" >> $slurm_script
   echo "#SBATCH -J dada2_hpc" >> $slurm_script
   echo "" >> $slurm_script
   echo "# go to this directory:" >> $slurm_script
