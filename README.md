@@ -33,6 +33,7 @@ cgi_help
 
 ## HPC Tricks
 If you are using Arrhenius you might get sick of entering your password or your 2FA code (all the time). Thankfully, there are ways to ease this pain.
+
 ### Create a private/public key and remove the need to enter your password
 Instead of entering your password every time you can teach Arrhenius that your computer can be trusted. To do achieve this, simply:
 ```bash
@@ -40,13 +41,13 @@ cd # go to home directory
 mkdir -p .ssh # create .ssh dir if not present
 cd .ssh
 ssh-keygen -t ed25519 -C ~/.ssh/id-ed25519 # generate key
-ssh-copy-id -i .ssh/id_ed25519.pub  [user]@login.hpc.arrhenius.naiss.se # switch [user] to your Arrhenius user
+ssh-copy-id -i .ssh/id_ed25519.pub [user]@login.hpc.arrhenius.naiss.se # switch [user] to your Arrhenius user
 ```
 
 ### Extend the time of authentication
 You can set up your ssh so that it communicates with the HPC and keeps you verified for longer, even if you exit the HPC login node.
 ```bash
-cd # go to hmoe directory
+cd # go to home directory
 mkdir .ssh/sockets
 chmod 700 .ssh/sockets
 vim .ssh/config # or nano or any other text editor
